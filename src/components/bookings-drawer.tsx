@@ -1,17 +1,43 @@
 import * as Dialog from "@radix-ui/react-dialog";
+import { useNavigate } from "@tanstack/react-router";
 import { X } from "lucide-react";
+import { useState } from "react";
 import { cadenceById } from "@/data/cadences";
 import { packageById } from "@/data/packages";
+import type { DemoBooking } from "@/data/types";
 import { vehicleById } from "@/data/vehicles";
 import { buttonClass } from "@/lib/button-styles";
 import { formatDuration, formatMoney } from "@/lib/format";
 import { useBookings } from "@/lib/use-bookings";
 
 export function BookingsDrawer() {
+  const navigate = useNavigate();
   const { bookings, drawerOpen, setDrawerOpen, cancel } = useBookings();
+  const [pendingCancelId, setPendingCancelId] = useState<string | null>(null);
+
+  function reschedule(booking: DemoBooking) {
+    setDrawerOpen(false);
+    setPendingCancelId(null);
+    void navigate({
+      to: "/book",
+      search: {
+        vehicle: booking.vehicleSizeId,
+        pkg: booking.packageId,
+        cadence: booking.cadenceId,
+        addons: booking.addonIds,
+        rs: `${booking.id}-${Date.now()}`,
+      },
+    });
+  }
 
   return (
-    <Dialog.Root open={drawerOpen} onOpenChange={setDrawerOpen}>
+    <Dialog.Root
+      open={drawerOpen}
+      onOpenChange={(open) => {
+        setDrawerOpen(open);
+        if (!open) setPendingCancelId(null);
+      }}
+    >
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-scrim" />
         <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-line bg-surface p-6 focus:outline-none">
@@ -56,14 +82,52 @@ export function BookingsDrawer() {
                   <p className="mt-3 text-sm leading-snug tabular-nums text-ink">
                     {formatMoney(booking.subtotalCents)} · {formatDuration(booking.durationMinutes)}
                   </p>
-                  <button
-                    type="button"
-                    className={`${buttonClass("secondary")} mt-4`}
-                    onClick={() => cancel(booking.id)}
-                    aria-label={`Cancel booking ${booking.id}`}
-                  >
-                    Cancel booking
-                  </button>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {pendingCancelId === booking.id ? (
+                      <>
+                        <p className="w-full text-sm leading-relaxed text-ink">
+                          Cancel this demo booking?
+                        </p>
+                        <button
+                          type="button"
+                          className={buttonClass("primary")}
+                          aria-label={`Yes, cancel booking ${booking.id}`}
+                          onClick={() => {
+                            cancel(booking.id);
+                            setPendingCancelId(null);
+                          }}
+                        >
+                          Yes, cancel
+                        </button>
+                        <button
+                          type="button"
+                          className={buttonClass("secondary")}
+                          onClick={() => setPendingCancelId(null)}
+                        >
+                          Keep booking
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          className={buttonClass("secondary")}
+                          aria-label={`Reschedule booking ${booking.id}`}
+                          onClick={() => reschedule(booking)}
+                        >
+                          Reschedule
+                        </button>
+                        <button
+                          type="button"
+                          className={buttonClass("secondary")}
+                          onClick={() => setPendingCancelId(booking.id)}
+                          aria-label={`Cancel booking ${booking.id}`}
+                        >
+                          Cancel booking
+                        </button>
+                      </>
+                    )}
+                  </div>
                 </article>
               ))
             )}

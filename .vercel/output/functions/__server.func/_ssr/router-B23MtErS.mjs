@@ -1,12 +1,13 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { A as validatePersonName, C as isVehicleSizeId, N as vehicleById, O as validateEmailAddress, S as isPackageId, T as parseBookSearch, _ as cn, b as isAddonId, g as cadenceById, h as buttonClass, i as DEFAULT_BOOK_SEARCH, j as validateVehicleText, k as validateNotes, l as PORTFOLIO_DISCLAIMER, v as formatDuration, w as packageById, x as isCadenceId, y as formatMoney } from "./search-CGwMFcdG.mjs";
+import { A as validateNotes, C as isPackageId, E as parseBookSearch, M as validateVehicleText, P as vehicleById, S as isCadenceId, T as packageById, _ as cn, b as formatMoney, g as cadenceById, h as buttonClass, i as DEFAULT_BOOK_SEARCH, j as validatePersonName, k as validateEmailAddress, l as PORTFOLIO_DISCLAIMER, v as formatDuration, w as isVehicleSizeId, x as isAddonId } from "./search-C99Is9Kq.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
 import { S as useRouter, _ as lazyRouteComponent, d as Scripts, f as HeadContent, g as Outlet, h as createRouter, p as useRouterState, v as createFileRoute, x as useNavigate, y as createRootRoute } from "../_libs/@tanstack/react-router+[...].mjs";
+import { c as stripSearchParams } from "../_libs/@tanstack/router-core+[...].mjs";
 import { n as require_jsx_runtime } from "../_libs/radix-ui__react-context+react.mjs";
 import { c as Menu, i as Sun, r as TriangleAlert, s as Moon, t as X } from "../_libs/lucide-react.mjs";
 import { a as DialogOverlay, i as DialogDescription, n as DialogClose, o as DialogPortal, r as DialogContent, s as DialogTitle, t as Dialog } from "../_libs/@radix-ui/react-dialog+[...].mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-DqW0cET7.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-B23MtErS.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -89,10 +90,29 @@ function useBookings() {
 	return value;
 }
 function BookingsDrawer() {
+	const navigate = useNavigate();
 	const { bookings, drawerOpen, setDrawerOpen, cancel } = useBookings();
+	const [pendingCancelId, setPendingCancelId] = (0, import_react.useState)(null);
+	function reschedule(booking) {
+		setDrawerOpen(false);
+		setPendingCancelId(null);
+		navigate({
+			to: "/book",
+			search: {
+				vehicle: booking.vehicleSizeId,
+				pkg: booking.packageId,
+				cadence: booking.cadenceId,
+				addons: booking.addonIds,
+				rs: `${booking.id}-${Date.now()}`
+			}
+		});
+	}
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dialog, {
 		open: drawerOpen,
-		onOpenChange: setDrawerOpen,
+		onOpenChange: (open) => {
+			setDrawerOpen(open);
+			if (!open) setPendingCancelId(null);
+		},
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogPortal, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogOverlay, { className: "fixed inset-0 z-50 bg-scrim" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
 			className: "fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-line bg-surface p-6 focus:outline-none",
 			children: [
@@ -111,16 +131,16 @@ function BookingsDrawer() {
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, {
-					className: "mt-2 text-sm text-muted",
+					className: "mt-3 text-sm leading-relaxed text-muted",
 					children: "Saved in this browser only. Reload the page and they stay. Cancel removes a test booking."
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "mt-6 flex-1 space-y-3 overflow-y-auto",
+					className: "mt-6 flex-1 space-y-4 overflow-y-auto",
 					children: bookings.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "rounded-2xl border border-dashed border-line px-4 py-8 text-sm text-muted",
+						className: "rounded-2xl border border-dashed border-line px-5 py-8 text-sm leading-relaxed text-muted",
 						children: "No demo bookings yet. Finish the booking flow to park one here."
 					}) : bookings.map((booking) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
-						className: "rounded-2xl border border-line bg-canvas p-4",
+						className: "rounded-2xl border border-line bg-canvas p-5",
 						"data-testid": "saved-booking",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -129,7 +149,7 @@ function BookingsDrawer() {
 								children: booking.id
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "mt-1 text-sm text-ink",
+								className: "mt-2 text-sm leading-relaxed text-ink",
 								children: [
 									packageById(booking.packageId).name,
 									" ·",
@@ -138,7 +158,7 @@ function BookingsDrawer() {
 								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "mt-1 text-sm text-muted",
+								className: "mt-2 text-sm leading-relaxed text-muted",
 								children: [
 									booking.make,
 									" ",
@@ -148,7 +168,7 @@ function BookingsDrawer() {
 								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "mt-1 text-sm text-muted",
+								className: "mt-2 text-sm leading-relaxed text-muted",
 								children: [
 									booking.date,
 									" · ",
@@ -158,19 +178,49 @@ function BookingsDrawer() {
 								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "mt-2 text-sm tabular-nums text-ink",
+								className: "mt-3 text-sm leading-snug tabular-nums text-ink",
 								children: [
 									formatMoney(booking.subtotalCents),
 									" · ",
 									formatDuration(booking.durationMinutes)
 								]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								className: `${buttonClass("secondary")} mt-3`,
-								onClick: () => cancel(booking.id),
-								"aria-label": `Cancel booking ${booking.id}`,
-								children: "Cancel booking"
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "mt-4 flex flex-wrap gap-2",
+								children: pendingCancelId === booking.id ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "w-full text-sm leading-relaxed text-ink",
+										children: "Cancel this demo booking?"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										className: buttonClass("primary"),
+										"aria-label": `Yes, cancel booking ${booking.id}`,
+										onClick: () => {
+											cancel(booking.id);
+											setPendingCancelId(null);
+										},
+										children: "Yes, cancel"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										className: buttonClass("secondary"),
+										onClick: () => setPendingCancelId(null),
+										children: "Keep booking"
+									})
+								] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									className: buttonClass("secondary"),
+									"aria-label": `Reschedule booking ${booking.id}`,
+									onClick: () => reschedule(booking),
+									children: "Reschedule"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									className: buttonClass("secondary"),
+									onClick: () => setPendingCancelId(booking.id),
+									"aria-label": `Cancel booking ${booking.id}`,
+									children: "Cancel booking"
+								})] })
 							})
 						]
 					}, booking.id))
@@ -335,35 +385,35 @@ function SiteFooter() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("footer", {
 		className: "border-t border-line bg-surface",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]",
+			className: "mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] sm:py-16",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "font-display text-xl text-ink",
 				children: "Gloss Row"
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "mt-2 max-w-xl text-sm text-pretty text-muted",
+				className: "mt-3 max-w-xl text-sm leading-relaxed text-pretty text-muted",
 				children: PORTFOLIO_DISCLAIMER
 			})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "text-sm",
+				className: "text-sm leading-relaxed",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "font-semibold text-ink",
 					children: "Portfolio"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ul", {
-					className: "mt-3 space-y-2",
+					className: "mt-3",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-							className: "text-brand underline-offset-4 hover:underline",
-							href: "https://zighresume.grok.me",
+							className: "inline-flex min-h-11 items-center text-brand underline-offset-4 hover:underline",
+							href: "https://zighresume.com",
 							children: "Resume"
 						}) }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-							className: "text-brand underline-offset-4 hover:underline",
+							className: "inline-flex min-h-11 items-center text-brand underline-offset-4 hover:underline",
 							href: "mailto:zghaykub@gmail.com",
 							children: "zghaykub@gmail.com"
 						}) }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-							className: "text-brand underline-offset-4 hover:underline",
-							href: "https://github.com/TreeNuts24/local-booking-studio",
-							children: "TreeNuts24/local-booking-studio"
+							className: "inline-flex min-h-11 items-center text-brand underline-offset-4 hover:underline",
+							href: "https://github.com/TreeNuts24/glossrow",
+							children: "TreeNuts24/glossrow"
 						}) })
 					]
 				})]
@@ -505,13 +555,13 @@ function SiteHeader() {
 				children: "Skip to content"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6",
+				className: "mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:h-16",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppLink, {
 						href: "/",
 						to: "/",
 						onNavigate: closeMenu,
-						className: "font-display text-xl font-semibold tracking-tight text-ink",
+						className: "font-display text-xl font-semibold text-ink",
 						children: "Gloss Row"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
@@ -520,7 +570,7 @@ function SiteHeader() {
 						"aria-label": open ? "Menu" : "Primary",
 						role: open ? "dialog" : void 0,
 						"aria-modal": open ? true : void 0,
-						className: cn("items-center gap-1", open ? "fixed inset-0 z-50 flex flex-col items-stretch overflow-y-auto bg-canvas px-6 pt-8" : "hidden lg:flex"),
+						className: cn("items-center gap-1", open ? "fixed inset-0 z-50 flex flex-col items-stretch gap-1 overflow-y-auto bg-canvas px-6 py-8" : "hidden lg:flex"),
 						children: [
 							open ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mb-6 flex items-center justify-between",
@@ -573,7 +623,7 @@ function SiteHeader() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
-								className: "rounded-full px-3 py-2 text-left text-sm font-medium text-ink hover:bg-brand-soft lg:hidden",
+								className: "min-h-11 rounded-full px-3 py-2.5 text-left text-sm font-medium leading-snug text-ink hover:bg-brand-soft lg:hidden",
 								onClick: () => {
 									closeMenu();
 									setDrawerOpen(true);
@@ -629,7 +679,7 @@ function SiteHeader() {
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "bg-brand-soft px-4 py-2 text-center text-sm text-ink",
+				className: "bg-brand-soft px-5 py-2 text-center text-sm leading-snug text-ink lg:py-3 lg:leading-relaxed",
 				children: "Portfolio concept · fictional sample data · not a real detailing business"
 			})
 		]
@@ -898,7 +948,7 @@ function AuthProvider({ children }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children });
 }
 var THEME_BOOT = "(function(){try{var k=\"gloss-row.theme\";var t=localStorage.getItem(k);if(t!==\"light\"&&t!==\"dark\"){t=window.matchMedia(\"(prefers-color-scheme: dark)\").matches?\"dark\":\"light\";}document.documentElement.setAttribute(\"data-theme\",t);}catch(e){document.documentElement.setAttribute(\"data-theme\",\"light\");}})();";
-var styles_default = "/assets/styles-CGGjpMus.css";
+var styles_default = "/assets/styles-ez83zVJc.css";
 var Route$2 = createRootRoute({
 	head: () => ({
 		meta: [
@@ -958,11 +1008,12 @@ function RootLayout() {
 		})]
 	});
 }
-var $$splitComponentImporter$1 = () => import("./routes-DyaCLqAx.mjs");
+var $$splitComponentImporter$1 = () => import("./routes-DxG3REcG.mjs");
 var Route$1 = createFileRoute("/")({ component: lazyRouteComponent($$splitComponentImporter$1, "component") });
-var $$splitComponentImporter = () => import("./book-Cgi1CIcJ.mjs");
+var $$splitComponentImporter = () => import("./book-Bl-BQIlx.mjs");
 var Route = createFileRoute("/book")({
 	validateSearch: (search) => parseBookSearch(search),
+	search: { middlewares: [stripSearchParams({ addons: [] })] },
 	head: () => ({ meta: [{ title: "Book a visit · Gloss Row" }, {
 		name: "description",
 		content: "Book a sample mobile detailing visit. Portfolio concept with fictional pricing for the Nashville area."

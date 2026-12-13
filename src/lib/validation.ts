@@ -1,7 +1,7 @@
 import { neighborhoodByZip } from "../data/neighborhoods";
 
-const PERSON_NAME = /^[A-Za-z][A-Za-z .'-]{1,79}$/;
-const VEHICLE_TEXT = /^[A-Za-z0-9][A-Za-z0-9 .+'&/-]{0,39}$/;
+const PERSON_NAME = /^[\p{L}][\p{L} .'-]{1,79}$/u;
+const VEHICLE_TEXT = /^[\p{L}0-9][\p{L}0-9 .+'&/-]{0,39}$/u;
 const EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 export function validatePersonName(raw: string): string | null {

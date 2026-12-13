@@ -5,7 +5,7 @@ import { CATEGORIES, PACKAGES } from "@/data/packages";
 import type { AddonId, CadenceId, CategoryId, PackageId, VehicleSizeId } from "@/data/types";
 import { VEHICLE_SIZES } from "@/data/vehicles";
 import { addonDurationMinutes, durationMinutes } from "@/lib/duration";
-import { formatDuration, formatMoney } from "@/lib/format";
+import { formatDuration, formatLineSum, formatMoney } from "@/lib/format";
 import { priceAddonCents, pricePackageCents } from "@/lib/pricing";
 import type { Quote } from "@/lib/quote";
 import { cn } from "@/lib/cn";
@@ -304,6 +304,10 @@ export function AddonField({
 }
 
 export function QuoteSummary({ quote, packageName }: { quote: Quote; packageName: string }) {
+  const shownSubtotal = formatLineSum([
+    quote.packageCents,
+    ...quote.addonLines.map((line) => line.cents),
+  ]);
   return (
     <div
       data-testid="summary-card"
@@ -343,7 +347,7 @@ export function QuoteSummary({ quote, packageName }: { quote: Quote; packageName
           data-testid="subtotal"
           data-cents={quote.subtotalCents}
         >
-          {formatMoney(quote.subtotalCents)}
+          {shownSubtotal}
         </span>
       </p>
       <p
@@ -354,8 +358,7 @@ export function QuoteSummary({ quote, packageName }: { quote: Quote; packageName
         About {formatDuration(quote.durationMinutes)} on site
       </p>
       <p className="sr-only" aria-live="polite">
-        Estimated subtotal {formatMoney(quote.subtotalCents)}, about{" "}
-        {formatDuration(quote.durationMinutes)}.
+        Estimated subtotal {shownSubtotal}, about {formatDuration(quote.durationMinutes)}.
       </p>
     </div>
   );

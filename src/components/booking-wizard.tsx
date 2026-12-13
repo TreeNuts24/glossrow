@@ -76,6 +76,27 @@ export function BookingWizard({ initial }: { initial: BookSearch }) {
     [packageId, vehicle, cadence, addons],
   );
 
+  function currentSchedule(): DaySchedule[] {
+    const live = new Date();
+    setNow(live);
+    return buildSchedule(live);
+  }
+
+  function closeConfirmation(openBookings = false) {
+    setConfirmed(null);
+    setStep(1);
+    setMake("");
+    setModel("");
+    setZip("");
+    setSlotId("");
+    setName("");
+    setEmail("");
+    setNotes("");
+    setAck(false);
+    setErrors({});
+    if (openBookings) setDrawerOpen(true);
+  }
+
   function selectDate(nextDate: string) {
     setDateISO(nextDate);
     setSlotId((current) => {
@@ -121,11 +142,8 @@ export function BookingWizard({ initial }: { initial: BookSearch }) {
       return;
     }
     if (step === 3) {
-      if (!now) {
-        setErrors({ slot: "Times are still loading." });
-        return;
-      }
-      const found = scheduleErrors(schedule);
+      const days = currentSchedule();
+      const found = scheduleErrors(days);
       if (Object.keys(found).length > 0) {
         setErrors(found);
         return;
@@ -144,9 +162,8 @@ export function BookingWizard({ initial }: { initial: BookSearch }) {
     const notesError = validateNotes(notes);
     const ackError = validateAck(ack);
     const zipCheck = validateZipInput(zip);
-    const slotError = now
-      ? validateSlotChoice(schedule, dateISO, slotId)
-      : "Times are still loading.";
+    const days = currentSchedule();
+    const slotError = validateSlotChoice(days, dateISO, slotId);
     if (makeError) nextErrors.make = makeError;
     if (modelError) nextErrors.model = modelError;
     if (nameError) nextErrors.name = nameError;
@@ -167,7 +184,7 @@ export function BookingWizard({ initial }: { initial: BookSearch }) {
       return;
     }
     if (zipCheck.status !== "inside") return;
-    const day = schedule.find((item) => item.dateISO === dateISO);
+    const day = days.find((item) => item.dateISO === dateISO);
     const slot = day?.slots.find((item) => item.id === slotId);
     if (!slot) return;
     const booking: DemoBooking = {
@@ -202,6 +219,7 @@ export function BookingWizard({ initial }: { initial: BookSearch }) {
 
   return (
     <form
+      noValidate
       className="grid min-w-0 gap-8 lg:grid-cols-3"
       onSubmit={(event) => {
         event.preventDefault();
@@ -432,7 +450,7 @@ export function BookingWizard({ initial }: { initial: BookSearch }) {
       <Dialog.Root
         open={confirmed !== null}
         onOpenChange={(open) => {
-          if (!open) setConfirmed(null);
+          if (!open) closeConfirmation();
         }}
       >
         <Dialog.Portal>
@@ -466,10 +484,7 @@ export function BookingWizard({ initial }: { initial: BookSearch }) {
               <button
                 type="button"
                 className={buttonClass("primary")}
-                onClick={() => {
-                  setConfirmed(null);
-                  setDrawerOpen(true);
-                }}
+                onClick={() => closeConfirmation(true)}
               >
                 View demo bookings
               </button>

@@ -1,4 +1,38 @@
-import { A as createInlineCssPlaceholderAsset, B as createSieveCache, C as createPlugin, D as isStream, I as waitForReason, K as rootRouteId, L as _getRenderedMatches, N as getStylesheetHref, T as crossSerializeStream, V as decodePath, W as dehydrateSsrMatchId, j as createInlineCssStyleAsset, l as createHydrationScripts, u as GLOBAL_TSR, w as createStream, z as invariant } from "./react-router+[...].mjs";
+import { A as createInlineCssPlaceholderAsset, B as createSieveCache, C as createPlugin, D as isStream, G as dehydrateSsrMatchId, H as deepEqual, I as waitForReason, L as _getRenderedMatches, N as getStylesheetHref, T as crossSerializeStream, V as decodePath, j as createInlineCssStyleAsset, l as createHydrationScripts, q as rootRouteId, u as GLOBAL_TSR, w as createStream, z as invariant } from "./react-router+[...].mjs";
+//#region node_modules/@tanstack/router-core/dist/esm/searchMiddleware.js
+/**
+* Remove optional or default-valued search params from navigations.
+*
+* - Pass `true` (only if there are no required search params) to strip all.
+* - Pass an array to always remove those optional keys.
+* - Pass an object of default values; keys equal (deeply) to the defaults are removed.
+*
+* @returns A search middleware suitable for route `search.middlewares`.
+* @link https://tanstack.com/router/latest/docs/framework/react/api/router/stripSearchParamsFunction
+*/
+function stripSearchParams(input) {
+	return (({ search, next, meta }) => {
+		if (input === true) {
+			Object.keys(search).forEach((key) => {
+				if (meta) (meta.removedAny ||= /* @__PURE__ */ new Set()).add(key);
+			});
+			return {};
+		}
+		const result = { ...next(search) };
+		if (Array.isArray(input)) input.forEach((key) => {
+			delete result[key];
+			if (meta) (meta.removedAny ||= /* @__PURE__ */ new Set()).add(key);
+		});
+		else Object.entries(input).forEach(([key, value]) => {
+			if (deepEqual(result[key], value)) {
+				delete result[key];
+				if (meta) (meta.removed ||= /* @__PURE__ */ new Map()).set(key, value);
+			}
+		});
+		return result;
+	});
+}
+//#endregion
 //#region node_modules/@tanstack/router-core/dist/esm/ssr/serializer/transformer.js
 /**
 * Create a strongly-typed serialization adapter for SSR hydration.
@@ -869,4 +903,4 @@ function mergeHeaders(...headers) {
 	}, new Headers());
 }
 //#endregion
-export { defaultSerovalDeserializerPlugins as a, createRawStreamRPCPlugin as i, attachRouterServerSsrUtils as n, makeSerovalPlugin as o, getNormalizedURL as r, createSerializationAdapter as s, mergeHeaders as t };
+export { defaultSerovalDeserializerPlugins as a, stripSearchParams as c, createRawStreamRPCPlugin as i, attachRouterServerSsrUtils as n, makeSerovalPlugin as o, getNormalizedURL as r, createSerializationAdapter as s, mergeHeaders as t };

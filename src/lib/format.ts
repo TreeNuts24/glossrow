@@ -1,9 +1,18 @@
-export function formatMoney(cents: number): string {
-  const dollars = Math.round(cents / 100);
+function formatDollars(dollars: number): string {
   const negative = dollars < 0;
   const abs = Math.abs(dollars);
   const grouped = abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return `${negative ? "-" : ""}$${grouped}`;
+}
+
+export function formatMoney(cents: number): string {
+  return formatDollars(Math.round(cents / 100));
+}
+
+/** Whole-dollar total of already-rounded lines, so the subtotal matches what is on screen. */
+export function formatLineSum(lineCents: readonly number[]): string {
+  const dollars = lineCents.reduce((sum, cents) => sum + Math.round(cents / 100), 0);
+  return formatDollars(dollars);
 }
 
 export function formatDuration(minutes: number): string {

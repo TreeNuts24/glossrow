@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
-import { formatMoney } from "../../src/lib/format";
+import { formatLineSum } from "../../src/lib/format";
 import { buildQuote } from "../../src/lib/quote";
 
 function track(page: Page) {
@@ -66,12 +66,17 @@ test("booking studio works at this viewport", async ({ page }, testInfo) => {
 
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "We come to you." })).toBeVisible();
+  const bookHrefs = await page
+    .locator('a[href*="/book"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
+  expect(bookHrefs.length).toBeGreaterThan(0);
+  for (const href of bookHrefs) expect(href).not.toContain("addons");
   await expect(page.locator('[aria-current="page"]')).toHaveCount(1);
   await expect(page.getByTestId("header-home")).toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("contentinfo")).toContainText("fictional sample data");
   await expect(page.getByRole("link", { name: "Resume" })).toHaveAttribute(
     "href",
-    "https://zighresume.grok.me",
+    "https://zighresume.com",
   );
   await expect(page.getByRole("link", { name: "zghaykub@gmail.com" })).toHaveAttribute(
     "href",
@@ -135,7 +140,9 @@ test("booking studio works at this viewport", async ({ page }, testInfo) => {
   expect(afterAddon).toBeGreaterThan(beforeAddon);
   expect(afterMinutes).toBeGreaterThan(beforeMinutes);
   expect(afterAddon).toBe(quote.subtotalCents);
-  await expect(subtotal).toHaveText(formatMoney(quote.subtotalCents));
+  await expect(subtotal).toHaveText(
+    formatLineSum([quote.packageCents, ...quote.addonLines.map((line) => line.cents)]),
+  );
 
   await page.locator("#faq summary", { hasText: "Do you bring water and power?" }).click();
   await expect(page.getByText(/fresh water, recovery, and power/)).toBeVisible();
@@ -229,6 +236,7 @@ test("booking studio works at this viewport", async ({ page }, testInfo) => {
   await openBookings(page, width);
   await expect(drawer.getByText(bookingId)).toBeVisible();
   await drawer.getByRole("button", { name: `Cancel booking ${bookingId}` }).click();
+  await drawer.getByRole("button", { name: `Yes, cancel booking ${bookingId}` }).click();
   await expect(drawer.getByText("No demo bookings yet")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(drawer).toBeHidden();

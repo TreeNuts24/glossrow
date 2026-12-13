@@ -89,7 +89,7 @@ export function SiteHeader() {
       <a className="skip-link" href="#content">
         Skip to content
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:h-16">
         <AppLink
           href="/"
           to="/"
@@ -209,7 +209,7 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
-      <p className="bg-brand-soft px-5 py-3 text-center text-sm leading-relaxed text-ink">
+      <p className="bg-brand-soft px-5 py-2 text-center text-sm leading-snug text-ink lg:py-3 lg:leading-relaxed">
         Portfolio concept · fictional sample data · not a real detailing business
       </p>
     </header>

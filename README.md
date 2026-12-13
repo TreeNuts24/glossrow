@@ -2,9 +2,9 @@
 
 Studio-grade detailing, parked in your driveway.
 
-**Personal portfolio concept build** for the GitHub repo [TreeNuts24/local-booking-studio](https://github.com/TreeNuts24/local-booking-studio). Every service, price, review, photo, and booking is **fictional sample data**. This is not a real detailing business, and it is not client or agency work.
+**Personal portfolio concept build** for the GitHub repo [TreeNuts24/glossrow](https://github.com/TreeNuts24/glossrow). Every service, price, review, photo, and booking is **fictional sample data**. This is not a real detailing business, and it is not client or agency work.
 
-Live demo: `https://YOUR-APP.grok.me` (placeholder — replace with the published URL).
+Live demo: [https://glossrow.grok.me](https://glossrow.grok.me)
 
 ## What you can try
 
@@ -26,7 +26,7 @@ Vite + TanStack Start + React + strict TypeScript. No accounts and no database. 
 - `tests/unit/` — Vitest
 - `tests/e2e/` — Playwright at 375, 768, and 1280, plus axe-core
 
-Prices are integer cents. A visit is `round(round(base × vehicle) × cadence)`. Add-ons use the same multipliers. Duration scales with vehicle size and does not change with the maintenance discount. Slot inventory is a stable hash, and times already past today are closed.
+Prices are integer cents internally. A visit is `round(round(base × vehicle) × cadence)`. Add-ons use the same multipliers. The estimate rounds each line to the nearest dollar, and the subtotal is the sum of those displayed dollars. Duration scales with vehicle size and does not change with the maintenance discount. Slot inventory is a stable hash, and times already past today are closed when you submit.
 
 ## Scripts
 
@@ -42,6 +42,6 @@ npm run build        # production build
 
 ## Contact
 
-Portfolio site: [zighresume.grok.me](https://zighresume.grok.me)
+Portfolio site: [zighresume.com](https://zighresume.com)
 
 Email: [zghaykub@gmail.com](mailto:zghaykub@gmail.com)

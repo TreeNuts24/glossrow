@@ -1,11 +1,11 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { A as validatePersonName, D as validateAck, E as uniqueAddons, M as validateZipInput, N as vehicleById, O as validateEmailAddress, _ as cn, g as cadenceById, h as buttonClass, j as validateVehicleText, k as validateNotes, l as PORTFOLIO_DISCLAIMER, v as formatDuration, w as packageById, y as formatMoney } from "./search-CGwMFcdG.mjs";
+import { A as validateNotes, D as uniqueAddons, M as validateVehicleText, N as validateZipInput, O as validateAck, P as vehicleById, T as packageById, _ as cn, b as formatMoney, g as cadenceById, h as buttonClass, j as validatePersonName, k as validateEmailAddress, l as PORTFOLIO_DISCLAIMER, v as formatDuration } from "./search-C99Is9Kq.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
 import { n as require_jsx_runtime } from "../_libs/radix-ui__react-context+react.mjs";
 import { a as DialogOverlay, i as DialogDescription, n as DialogClose, o as DialogPortal, r as DialogContent, s as DialogTitle, t as Dialog } from "../_libs/@radix-ui/react-dialog+[...].mjs";
-import { i as useBookings, n as Route, r as SLOT_TIMES } from "./router-DqW0cET7.mjs";
-import { a as QuoteSummary, i as PackagePicker, n as AreaChecker, o as VehicleSizeField, r as CadenceField, s as buildQuote, t as AddonField } from "./quote-controls-cG5gb3Vw.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/book-Cgi1CIcJ.js
+import { i as useBookings, n as Route, r as SLOT_TIMES } from "./router-B23MtErS.mjs";
+import { a as QuoteSummary, i as PackagePicker, n as AreaChecker, o as VehicleSizeField, r as CadenceField, s as buildQuote, t as AddonField } from "./quote-controls-B6aXu75P.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/book-Bl-BQIlx.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -106,7 +106,7 @@ function SlotPicker({ schedule, dateISO, slotId, onDate, onSlot, error }) {
 	const day = schedule.find((item) => item.dateISO === dateISO);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-			className: "text-sm font-semibold text-ink",
+			className: "text-sm font-semibold leading-snug text-ink",
 			id: "date-label",
 			children: "Date"
 		}),
@@ -115,7 +115,7 @@ function SlotPicker({ schedule, dateISO, slotId, onDate, onSlot, error }) {
 			children: "Loading available times…"
 		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "mt-3 flex gap-2 overflow-x-auto pb-2",
+				className: "mt-4 flex gap-2.5 overflow-x-auto pb-3",
 				role: "group",
 				"aria-labelledby": "date-label",
 				children: schedule.map((item) => {
@@ -128,28 +128,28 @@ function SlotPicker({ schedule, dateISO, slotId, onDate, onSlot, error }) {
 						"data-date": item.dateISO,
 						"aria-pressed": selected,
 						onClick: () => onDate(item.dateISO),
-						className: cn("min-h-16 min-w-16 shrink-0 rounded-2xl border px-2 text-center", selected ? "border-brand bg-brand text-on-brand" : "border-line bg-surface text-ink"),
+						className: cn("min-h-16 min-w-16 shrink-0 rounded-2xl border px-3 py-2.5 text-center", selected ? "border-brand bg-brand text-on-brand" : "border-line bg-surface text-ink"),
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "block text-xs",
+							className: "block text-xs leading-snug",
 							children: weekday
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "mt-1 block text-lg font-semibold tabular-nums",
+							className: "mt-1.5 block text-lg font-semibold leading-none tabular-nums",
 							children: dayNumber
 						})]
 					}, item.dateISO);
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "mt-4 text-sm font-semibold text-ink",
+				className: "mt-5 text-sm font-semibold leading-snug text-ink",
 				id: "time-label",
 				children: "Time"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "mt-1 text-sm text-muted",
+				className: "mt-2 text-sm leading-relaxed text-muted",
 				children: "Past times are closed. Booked slots are a fixed sample pattern, not a live calendar."
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3",
+				className: "mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3",
 				role: "group",
 				"aria-labelledby": "time-label",
 				children: (day?.slots ?? []).map((slot) => {
@@ -163,12 +163,12 @@ function SlotPicker({ schedule, dateISO, slotId, onDate, onSlot, error }) {
 						disabled: slot.status !== "open",
 						"aria-pressed": selected,
 						onClick: () => onSlot(slot.id),
-						className: cn("min-h-11 rounded-xl border px-3 text-left text-sm disabled:cursor-not-allowed disabled:opacity-50", selected ? "border-brand bg-brand text-on-brand" : "border-line bg-canvas text-ink"),
+						className: cn("min-h-14 rounded-xl border px-3.5 py-2.5 text-left text-sm leading-snug disabled:cursor-not-allowed disabled:opacity-50", selected ? "border-brand bg-brand text-on-brand" : "border-line bg-canvas text-ink"),
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "block font-semibold tabular-nums",
 							children: slot.label
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "block text-xs",
+							className: "mt-0.5 block text-xs leading-snug",
 							children: statusLabel
 						})]
 					}, slot.id);
@@ -178,7 +178,7 @@ function SlotPicker({ schedule, dateISO, slotId, onDate, onSlot, error }) {
 		error ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 			id: "slot-error",
 			role: "alert",
-			className: "mt-2 text-sm text-danger",
+			className: "mt-3 text-sm leading-relaxed text-danger",
 			children: error
 		}) : null
 	] });
@@ -240,6 +240,25 @@ function BookingWizard({ initial }) {
 		cadence,
 		addons
 	]);
+	function currentSchedule() {
+		const live = /* @__PURE__ */ new Date();
+		setNow(live);
+		return buildSchedule(live);
+	}
+	function closeConfirmation(openBookings = false) {
+		setConfirmed(null);
+		setStep(1);
+		setMake("");
+		setModel("");
+		setZip("");
+		setSlotId("");
+		setName("");
+		setEmail("");
+		setNotes("");
+		setAck(false);
+		setErrors({});
+		if (openBookings) setDrawerOpen(true);
+	}
 	function selectDate(nextDate) {
 		setDateISO(nextDate);
 		setSlotId((current) => {
@@ -279,11 +298,7 @@ function BookingWizard({ initial }) {
 			return;
 		}
 		if (step === 3) {
-			if (!now) {
-				setErrors({ slot: "Times are still loading." });
-				return;
-			}
-			const found = scheduleErrors(schedule);
+			const found = scheduleErrors(currentSchedule());
 			if (Object.keys(found).length > 0) {
 				setErrors(found);
 				return;
@@ -301,7 +316,8 @@ function BookingWizard({ initial }) {
 		const notesError = validateNotes(notes);
 		const ackError = validateAck(ack);
 		const zipCheck = validateZipInput(zip);
-		const slotError = now ? validateSlotChoice(schedule, dateISO, slotId) : "Times are still loading.";
+		const days = currentSchedule();
+		const slotError = validateSlotChoice(days, dateISO, slotId);
 		if (makeError) nextErrors.make = makeError;
 		if (modelError) nextErrors.model = modelError;
 		if (nameError) nextErrors.name = nameError;
@@ -317,7 +333,7 @@ function BookingWizard({ initial }) {
 			return;
 		}
 		if (zipCheck.status !== "inside") return;
-		const slot = schedule.find((item) => item.dateISO === dateISO)?.slots.find((item) => item.id === slotId);
+		const slot = days.find((item) => item.dateISO === dateISO)?.slots.find((item) => item.id === slotId);
 		if (!slot) return;
 		const booking = {
 			id: createUniqueBookingReference(bookings.map((item) => item.id)),
@@ -349,6 +365,7 @@ function BookingWizard({ initial }) {
 		setErrors({});
 	}
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+		noValidate: true,
 		className: "grid min-w-0 gap-8 lg:grid-cols-3",
 		onSubmit: (event) => {
 			event.preventDefault();
@@ -360,13 +377,13 @@ function BookingWizard({ initial }) {
 				className: "min-w-0 lg:col-span-2",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", {
-						className: "grid grid-cols-4 gap-2",
+						className: "grid grid-cols-2 gap-2.5 sm:grid-cols-4",
 						"aria-label": "Booking steps",
 						children: STEPS.map((item) => {
 							const current = step === item.id;
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
-								className: cn("min-h-11 w-full rounded-full border px-2 text-sm font-medium", current ? "border-brand bg-brand text-on-brand" : "border-line bg-surface text-ink"),
+								className: cn("min-h-11 w-full rounded-full border px-3 text-sm font-medium leading-snug", current ? "border-brand bg-brand text-on-brand" : "border-line bg-surface text-ink"),
 								"aria-current": current ? "step" : void 0,
 								disabled: item.id > step,
 								onClick: () => {
@@ -381,11 +398,11 @@ function BookingWizard({ initial }) {
 						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mt-6",
+						className: "mt-8",
 						"data-testid": "step-panel",
 						children: [
 							step === 1 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "space-y-6",
+								className: "space-y-8",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(VehicleSizeField, {
 									value: vehicle,
 									onChange: setVehicle
@@ -474,7 +491,7 @@ function BookingWizard({ initial }) {
 								})]
 							}) : null,
 							step === 4 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "space-y-4",
+								className: "space-y-6",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Field, {
 										id: "guest-name",
@@ -508,7 +525,7 @@ function BookingWizard({ initial }) {
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
 											htmlFor: "notes",
-											className: "text-sm font-semibold text-ink",
+											className: "text-sm font-semibold leading-snug text-ink",
 											children: ["Driveway notes ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 												className: "font-normal text-muted",
 												children: "(optional)"
@@ -517,7 +534,7 @@ function BookingWizard({ initial }) {
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
 											id: "notes",
 											name: "notes",
-											rows: 3,
+											rows: 4,
 											maxLength: 400,
 											value: notes,
 											"aria-invalid": errors.notes ? true : void 0,
@@ -529,17 +546,17 @@ function BookingWizard({ initial }) {
 													notes: ""
 												}));
 											},
-											className: "mt-2 w-full rounded-xl border border-line bg-canvas px-3 py-2 text-ink outline-none focus-visible:border-brand"
+											className: "mt-2.5 w-full rounded-xl border border-line bg-canvas px-4 py-3 leading-relaxed text-ink outline-none focus-visible:border-brand"
 										}),
 										errors.notes ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 											id: "notes-error",
 											role: "alert",
-											className: "mt-1 text-sm text-danger",
+											className: "mt-2 text-sm leading-relaxed text-danger",
 											children: errors.notes
 										}) : null
 									] }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-										className: "flex min-h-11 items-start gap-3 text-sm text-ink",
+										className: "flex min-h-11 items-start gap-3 text-sm leading-relaxed text-ink",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 											id: "demo-ack",
 											type: "checkbox",
@@ -559,7 +576,7 @@ function BookingWizard({ initial }) {
 									errors.ack ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										id: "ack-error",
 										role: "alert",
-										className: "text-sm text-danger",
+										className: "text-sm leading-relaxed text-danger",
 										children: errors.ack
 									}) : null,
 									errors.form ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -572,7 +589,7 @@ function BookingWizard({ initial }) {
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mt-6 flex flex-wrap gap-3",
+						className: "mt-8 flex flex-wrap gap-3",
 						children: [step > 1 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							className: buttonClass("secondary"),
@@ -591,9 +608,9 @@ function BookingWizard({ initial }) {
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
-				className: "space-y-4 lg:sticky lg:top-24 lg:self-start",
+				className: "min-w-0 space-y-5 lg:sticky lg:top-40 lg:self-start",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "rounded-2xl border border-line bg-canvas px-4 py-3 text-sm text-muted",
+					className: "rounded-2xl border border-line bg-canvas px-5 py-4 text-sm leading-relaxed text-muted",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							"data-testid": "summary-vehicle",
@@ -617,21 +634,21 @@ function BookingWizard({ initial }) {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dialog, {
 				open: confirmed !== null,
 				onOpenChange: (open) => {
-					if (!open) setConfirmed(null);
+					if (!open) closeConfirmation();
 				},
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogPortal, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogOverlay, { className: "fixed inset-0 z-50 bg-scrim" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
-					className: "fixed inset-x-4 top-16 z-50 mx-auto max-h-[85vh] max-w-lg overflow-y-auto rounded-2xl border border-line bg-surface p-6 focus:outline-none sm:top-24",
+					className: "fixed inset-x-4 top-16 z-50 mx-auto max-h-[85vh] max-w-lg overflow-y-auto rounded-2xl border border-line bg-surface p-6 focus:outline-none sm:top-24 sm:p-8",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, {
 							className: "font-display text-3xl text-ink",
 							children: "Demo booking saved"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, {
-							className: "mt-3 text-sm text-pretty text-muted",
+							className: "mt-4 text-sm leading-relaxed text-pretty text-muted",
 							children: PORTFOLIO_DISCLAIMER
 						}),
 						confirmed ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "mt-5 space-y-2 text-sm text-ink",
+							className: "mt-6 space-y-2.5 text-sm leading-relaxed text-ink",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "font-display text-2xl tabular-nums",
@@ -666,14 +683,11 @@ function BookingWizard({ initial }) {
 							]
 						}) : null,
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "mt-6 flex flex-wrap gap-3",
+							className: "mt-8 flex flex-wrap gap-3",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								className: buttonClass("primary"),
-								onClick: () => {
-									setConfirmed(null);
-									setDrawerOpen(true);
-								},
+								onClick: () => closeConfirmation(true),
 								children: "View demo bookings"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogClose, {
 								type: "button",
@@ -691,7 +705,7 @@ function Field({ id, label, value, onChange, error, type = "text", autoComplete 
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
 			htmlFor: id,
-			className: "text-sm font-semibold text-ink",
+			className: "text-sm font-semibold leading-snug text-ink",
 			children: label
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
@@ -703,12 +717,12 @@ function Field({ id, label, value, onChange, error, type = "text", autoComplete 
 			"aria-invalid": error ? true : void 0,
 			"aria-describedby": error ? `${id}-error` : void 0,
 			onChange: (event) => onChange(event.target.value),
-			className: "mt-2 min-h-11 w-full rounded-xl border border-line bg-canvas px-3 text-ink outline-none focus-visible:border-brand"
+			className: "mt-2.5 min-h-11 w-full rounded-xl border border-line bg-canvas px-4 text-ink outline-none focus-visible:border-brand"
 		}),
 		error ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 			id: `${id}-error`,
 			role: "alert",
-			className: "mt-1 text-sm text-danger",
+			className: "mt-2 text-sm leading-relaxed text-danger",
 			children: error
 		}) : null
 	] });
@@ -716,22 +730,22 @@ function Field({ id, label, value, onChange, error, type = "text", autoComplete 
 function BookPage({ initial }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 		id: "content",
-		className: "mx-auto max-w-6xl px-4 py-10 sm:px-6",
+		className: "mx-auto max-w-6xl px-4 py-12 sm:px-6",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-sm font-medium text-brand",
+				className: "text-sm font-medium tracking-wide text-brand",
 				children: "Portfolio concept · fictional sample booking"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-				className: "mt-2 font-display text-4xl text-ink sm:text-5xl",
+				className: "mt-3 font-display text-4xl text-ink sm:text-5xl",
 				children: "Book a driveway visit"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "mt-3 max-w-2xl text-pretty text-muted",
+				className: "mt-4 max-w-2xl text-pretty leading-relaxed text-muted",
 				children: "Four steps. Nothing here contacts a real shop — the confirmation is a demo reference stored in this browser."
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "mt-8",
+				className: "mt-10",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookingWizard, { initial })
 			})
 		]
@@ -739,7 +753,7 @@ function BookPage({ initial }) {
 }
 function BookRoute() {
 	const search = Route.useSearch();
-	const key = `${search.vehicle}|${search.pkg}|${search.cadence}|${search.addons.join(",")}`;
+	const key = `${search.vehicle}|${search.pkg}|${search.cadence}|${search.addons.join(",")}|${search.rs ?? ""}`;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookPage, { initial: search }, key);
 }
 //#endregion

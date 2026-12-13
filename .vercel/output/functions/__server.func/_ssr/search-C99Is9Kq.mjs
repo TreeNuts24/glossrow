@@ -1,6 +1,6 @@
 import { t as clsx } from "../_libs/clsx.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/search-CGwMFcdG.js
+//#region node_modules/.nitro/vite/services/ssr/assets/search-C99Is9Kq.js
 var CADENCES = [
 	{
 		id: "once",
@@ -199,19 +199,23 @@ function vehicleById(id) {
 	return found;
 }
 function buttonClass(variant = "primary") {
-	return `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 ${{
+	return `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold leading-snug transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 ${{
 		primary: "bg-brand text-on-brand hover:bg-brand-strong",
 		secondary: "border border-line bg-surface text-ink hover:border-brand",
 		ghost: "text-ink hover:bg-brand-soft"
 	}[variant]}`;
 }
+function formatDollars(dollars) {
+	const negative = dollars < 0;
+	const grouped = Math.abs(dollars).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+	return `${negative ? "-" : ""}$${grouped}`;
+}
 function formatMoney(cents) {
-	const negative = cents < 0;
-	const abs = Math.abs(Math.round(cents));
-	const dollars = Math.floor(abs / 100);
-	const rem = abs % 100;
-	const grouped = dollars.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-	return `${negative ? "-" : ""}$${grouped}.${rem.toString().padStart(2, "0")}`;
+	return formatDollars(Math.round(cents / 100));
+}
+/** Whole-dollar total of already-rounded lines, so the subtotal matches what is on screen. */
+function formatLineSum(lineCents) {
+	return formatDollars(lineCents.reduce((sum, cents) => sum + Math.round(cents / 100), 0));
 }
 function formatDuration(minutes) {
 	if (!Number.isFinite(minutes) || minutes < 0) return "0 min";
@@ -366,8 +370,8 @@ var NEIGHBORHOODS = [
 function neighborhoodByZip(zip) {
 	return NEIGHBORHOODS.find((area) => area.zip === zip);
 }
-var PERSON_NAME = /^[A-Za-z][A-Za-z .'-]{1,79}$/;
-var VEHICLE_TEXT = /^[A-Za-z0-9][A-Za-z0-9 .+'&/-]{0,39}$/;
+var PERSON_NAME = /^[\p{L}][\p{L} .'-]{1,79}$/u;
+var VEHICLE_TEXT = /^[\p{L}0-9][\p{L}0-9 .+'&/-]{0,39}$/u;
 var EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 function validatePersonName(raw) {
 	const value = raw.trim();
@@ -516,9 +520,9 @@ var TESTIMONIALS = [
 		detail: "Sample note · Express Wash"
 	},
 	{
-		id: "avery",
+		id: "elena",
 		quote: "The interior quote warned me about pet hair, then the add-on was exactly the extra pass the seats needed. No surprise line at the end.",
-		name: "Avery C.",
+		name: "Elena R.",
 		detail: "Sample note · Full Interior"
 	},
 	{
@@ -528,7 +532,7 @@ var TESTIMONIALS = [
 		detail: "Sample note · Signature Ceramic"
 	}
 ];
-var PORTFOLIO_DISCLAIMER = "Gloss Row is a personal portfolio concept build by Zigh Rountree-Custer. Services, prices, reviews, photos, and bookings are fictional sample data — not a real business, and not client or agency work.";
+var PORTFOLIO_DISCLAIMER = "Gloss Row is a personal portfolio concept build by Zigh Ghaykub. Services, prices, reviews, photos, and bookings are fictional sample data — not a real business, and not client or agency work.";
 function cn(...inputs) {
 	return twMerge(clsx(inputs));
 }
@@ -548,12 +552,14 @@ var DEFAULT_BOOK_SEARCH = {
 	addons: []
 };
 function parseBookSearch(search) {
-	return {
+	const parsed = {
 		vehicle: isVehicleSizeId(search.vehicle) ? search.vehicle : DEFAULT_BOOK_SEARCH.vehicle,
 		pkg: isPackageId(search.pkg) ? search.pkg : DEFAULT_BOOK_SEARCH.pkg,
 		cadence: isCadenceId(search.cadence) ? search.cadence : DEFAULT_BOOK_SEARCH.cadence,
 		addons: parseAddonParam(search.addons)
 	};
+	if (typeof search.rs === "string" && /^[A-Za-z0-9-]{1,40}$/.test(search.rs)) parsed.rs = search.rs;
+	return parsed;
 }
 //#endregion
-export { validatePersonName as A, isVehicleSizeId as C, validateAck as D, uniqueAddons as E, validateZipInput as M, vehicleById as N, validateEmailAddress as O, isPackageId as S, parseBookSearch as T, cn as _, GALLERY as a, isAddonId as b, PACKAGES as c, STATS as d, TESTIMONIALS as f, cadenceById as g, buttonClass as h, DEFAULT_BOOK_SEARCH as i, validateVehicleText as j, validateNotes as k, PORTFOLIO_DISCLAIMER as l, addonById as m, CADENCES as n, HOW_IT_WORKS as o, VEHICLE_SIZES as p, CATEGORIES as r, NEIGHBORHOODS as s, ADDONS as t, PROCESS_STEPS as u, formatDuration as v, packageById as w, isCadenceId as x, formatMoney as y };
+export { validateNotes as A, isPackageId as C, uniqueAddons as D, parseBookSearch as E, validateVehicleText as M, validateZipInput as N, validateAck as O, vehicleById as P, isCadenceId as S, packageById as T, cn as _, GALLERY as a, formatMoney as b, PACKAGES as c, STATS as d, TESTIMONIALS as f, cadenceById as g, buttonClass as h, DEFAULT_BOOK_SEARCH as i, validatePersonName as j, validateEmailAddress as k, PORTFOLIO_DISCLAIMER as l, addonById as m, CADENCES as n, HOW_IT_WORKS as o, VEHICLE_SIZES as p, CATEGORIES as r, NEIGHBORHOODS as s, ADDONS as t, PROCESS_STEPS as u, formatDuration as v, isVehicleSizeId as w, isAddonId as x, formatLineSum as y };

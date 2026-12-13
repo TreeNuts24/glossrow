@@ -109,10 +109,10 @@ export const TESTIMONIALS: readonly Testimonial[] = [
     detail: "Sample note · Express Wash",
   },
   {
-    id: "avery",
+    id: "elena",
     quote:
       "The interior quote warned me about pet hair, then the add-on was exactly the extra pass the seats needed. No surprise line at the end.",
-    name: "Avery C.",
+    name: "Elena R.",
     detail: "Sample note · Full Interior",
   },
   {
@@ -125,4 +125,4 @@ export const TESTIMONIALS: readonly Testimonial[] = [
 ];
 
 export const PORTFOLIO_DISCLAIMER =
-  "Gloss Row is a personal portfolio concept build by Zigh Rountree-Custer. Services, prices, reviews, photos, and bookings are fictional sample data — not a real business, and not client or agency work.";
+  "Gloss Row is a personal portfolio concept build by Zigh Ghaykub. Services, prices, reviews, photos, and bookings are fictional sample data — not a real business, and not client or agency work.";

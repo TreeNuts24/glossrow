@@ -16,6 +16,7 @@ describe("form and ZIP validators", () => {
     expect(validatePersonName("Al")).toBeNull();
     expect(validatePersonName("Mary-Jane O'Neil")).toBeNull();
     expect(validatePersonName("Ada Lovelace")).toBeNull();
+    expect(validatePersonName("José Núñez")).toBeNull();
     expect(validatePersonName("123")).toMatch(/letters/);
     expect(validatePersonName(`${"A".repeat(81)}`)).toMatch(/letters/);
   });
@@ -24,6 +25,7 @@ describe("form and ZIP validators", () => {
     expect(validateVehicleText("", "make")).toMatch(/make/);
     expect(validateVehicleText("", "model")).toMatch(/model/);
     expect(validateVehicleText("Honda", "make")).toBeNull();
+    expect(validateVehicleText("Škoda", "make")).toBeNull();
     expect(validateVehicleText("F-150", "model")).toBeNull();
     expect(validateVehicleText("Model 3", "model")).toBeNull();
     expect(validateVehicleText("@@@", "make")).toMatch(/make/);

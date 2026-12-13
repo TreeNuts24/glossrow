@@ -9,6 +9,7 @@ import {
   type PackageId,
   type VehicleSizeId,
 } from "../../src/data/types";
+import { formatLineSum, formatMoney } from "../../src/lib/format";
 import { durationMinutes } from "../../src/lib/duration";
 import { priceAddonCents, pricePackageCents } from "../../src/lib/pricing";
 import { buildQuote } from "../../src/lib/quote";
@@ -106,6 +107,24 @@ describe("price and duration matrix", () => {
     expect(sizes[0]).toBeLessThan(sizes[1] ?? 0);
     expect(sizes[1]).toBeLessThan(sizes[2] ?? 0);
     expect(sizes[2]).toBeLessThan(sizes[3] ?? 0);
+  });
+
+  it("displayed subtotal matches the sum of rounded lines", () => {
+    for (const packageId of PACKAGE_IDS) {
+      for (const vehicleSizeId of VEHICLE_SIZE_IDS) {
+        for (const cadenceId of CADENCE_IDS) {
+          const quote = buildQuote({
+            packageId,
+            vehicleSizeId,
+            cadenceId,
+            addonIds: [...ADDON_IDS],
+          });
+          const lines = [quote.packageCents, ...quote.addonLines.map((line) => line.cents)];
+          const summed = lines.reduce((total, cents) => total + Math.round(cents / 100), 0);
+          expect(formatLineSum(lines)).toBe(formatMoney(summed * 100));
+        }
+      }
+    }
   });
 
   it("rejects unknown ids", () => {

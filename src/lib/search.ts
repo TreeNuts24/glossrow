@@ -9,6 +9,8 @@ export interface BookSearch {
   pkg: PackageId;
   cadence: CadenceId;
   addons: AddonId[];
+  /** Changes the booking page key so Reschedule remounts a fresh wizard. */
+  rs?: string;
 }
 
 export function parseAddonParam(value: unknown): AddonId[] {
@@ -33,10 +35,14 @@ export const DEFAULT_BOOK_SEARCH: BookSearch = {
 };
 
 export function parseBookSearch(search: Record<string, unknown>): BookSearch {
-  return {
+  const parsed: BookSearch = {
     vehicle: isVehicleSizeId(search.vehicle) ? search.vehicle : DEFAULT_BOOK_SEARCH.vehicle,
     pkg: isPackageId(search.pkg) ? search.pkg : DEFAULT_BOOK_SEARCH.pkg,
     cadence: isCadenceId(search.cadence) ? search.cadence : DEFAULT_BOOK_SEARCH.cadence,
     addons: parseAddonParam(search.addons),
   };
+  if (typeof search.rs === "string" && /^[A-Za-z0-9-]{1,40}$/.test(search.rs)) {
+    parsed.rs = search.rs;
+  }
+  return parsed;
 }
