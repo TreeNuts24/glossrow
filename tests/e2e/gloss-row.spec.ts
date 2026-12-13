@@ -235,6 +235,67 @@ test("booking studio works at this viewport", async ({ page }, testInfo) => {
   await page.reload();
   await openBookings(page, width);
   await expect(drawer.getByText(bookingId)).toBeVisible();
+  await drawer.getByRole("button", { name: `Reschedule booking ${bookingId}` }).click();
+  await expect(page).toHaveURL(new RegExp(`rs=${bookingId}`));
+  await expect(
+    page.getByRole("heading", { level: 1, name: `Reschedule demo booking ${bookingId}` }),
+  ).toBeVisible();
+  await expect(page.locator("#zip")).toHaveValue("37215");
+  await expect(page.getByText("Chevrolet Suburban")).toBeVisible();
+  await expect(page.locator('[data-testid="day"][aria-pressed="true"]')).toHaveCount(1);
+  await expect(page.locator('[data-testid="slot"][aria-pressed="true"]')).toHaveCount(1);
+
+  const selectedDate = await page
+    .locator('[data-testid="day"][aria-pressed="true"]')
+    .getAttribute("data-date");
+  const dayButtons = page.getByTestId("day");
+  const rescheduleDayCount = await dayButtons.count();
+  let nextLabel = "";
+  for (let index = 0; index < rescheduleDayCount; index += 1) {
+    const date = await dayButtons.nth(index).getAttribute("data-date");
+    if (date === selectedDate) continue;
+    await dayButtons.nth(index).click();
+    const open = page.locator('[data-testid="slot"][data-status="open"]');
+    if ((await open.count()) === 0) continue;
+    nextLabel = ((await open.first().locator("span").first().textContent()) ?? "").trim();
+    await open.first().click();
+    break;
+  }
+  expect(nextLabel).not.toBe("");
+
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.locator("#guest-name")).toHaveValue("Ada Lovelace");
+  await expect(page.locator("#guest-email")).toHaveValue("ada@example.com");
+  await page.getByRole("button", { name: "Save new time" }).click();
+  const updated = page.getByRole("dialog", { name: "Demo booking rescheduled" });
+  await expect(updated.getByTestId("booking-reference")).toHaveText(bookingId);
+  await expect(updated).toContainText(nextLabel);
+  await expect(updated).toContainText("fictional sample data");
+  await page.keyboard.press("Escape");
+  await expect(updated).toBeHidden();
+
+  await page.reload();
+  await openBookings(page, width);
+  await expect(drawer.getByTestId("saved-booking")).toHaveCount(1);
+  await expect(drawer.getByText(bookingId)).toBeVisible();
+  await expect(drawer.getByText(nextLabel)).toBeVisible();
+
+  const storedCount = await page.evaluate((id) => {
+    const raw = localStorage.getItem("gloss-row.demo-bookings.v1");
+    const rows = JSON.parse(raw ?? "[]") as { id: string }[];
+    return rows.filter((row) => row.id === id).length;
+  }, bookingId);
+  expect(storedCount).toBe(1);
+
+  await page.goto("/book?rs=GR-ZZZZZZ");
+  await expect(page.getByTestId("missing-booking")).toHaveText(
+    "That demo booking wasn't found in this browser.",
+  );
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Book a driveway visit" }),
+  ).toBeVisible();
+
+  await openBookings(page, width);
   await drawer.getByRole("button", { name: `Cancel booking ${bookingId}` }).click();
   await drawer.getByRole("button", { name: `Yes, cancel booking ${bookingId}` }).click();
   await expect(drawer.getByText("No demo bookings yet")).toBeVisible();

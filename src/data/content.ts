@@ -70,25 +70,25 @@ export const GALLERY: readonly GalleryItem[] = [
   {
     id: "driveway",
     src: "/media/hero.jpg",
-    alt: "A forest-green sedan with beaded paint parked in a residential driveway.",
+    alt: "A white sports car parked in a residential driveway.",
     caption: "Driveway finish, morning light",
   },
   {
     id: "ceramic",
     src: "/media/ceramic.jpg",
-    alt: "Tight water beads on dark automotive paint after a ceramic coating.",
+    alt: "Water beading across glossy black paint next to a headlight.",
     caption: "Coating, beading close-up",
   },
   {
     id: "interior",
     src: "/media/interior.jpg",
-    alt: "A clean caramel leather cabin after an interior detail.",
+    alt: "A brown leather sports-car cabin with round chrome vents.",
     caption: "Interior reset",
   },
   {
     id: "wheel",
     src: "/media/wheel.jpg",
-    alt: "A clean silver alloy wheel and dressed tire on wet concrete.",
+    alt: "A silver alloy wheel being washed with a soapy sponge.",
     caption: "Wheel and tire",
   },
 ];

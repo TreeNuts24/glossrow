@@ -1,4 +1,9 @@
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const REFERENCE = /^GR-[A-Z2-9]{6}$/;
+
+export function isBookingReference(value: string): boolean {
+  return REFERENCE.test(value);
+}
 
 export function createBookingReference(random: () => number = Math.random): string {
   let reference = "GR-";

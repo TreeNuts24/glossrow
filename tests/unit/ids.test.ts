@@ -39,5 +39,8 @@ describe("booking references and search", () => {
     expect(parseBookSearch({ vehicle: "bus", addons: ["engine", "engine"] }).addons).toEqual([
       "engine",
     ]);
+    expect(parseBookSearch({ rs: "GR-ABC234" }).rs).toBe("GR-ABC234");
+    expect(parseBookSearch({ rs: "GR-ABC234-99" }).rs).toBeUndefined();
+    expect(parseBookSearch({ rs: "nope" }).rs).toBeUndefined();
   });
 });

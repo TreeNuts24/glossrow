@@ -60,6 +60,14 @@ describe("demo booking storage", () => {
     expect(loadBookings(store)).toEqual([booking]);
     const second: DemoBooking = { ...booking, id: "GR-ZZZ999", name: "Grace Hopper" };
     expect(saveBooking(store, second).map((item) => item.id)).toEqual(["GR-ZZZ999", "GR-ABC234"]);
+    const updated: DemoBooking = {
+      ...booking,
+      date: "2026-12-22",
+      slotId: "1700",
+      slotLabel: "5:00 PM",
+    };
+    expect(saveBooking(store, updated).map((item) => item.id)).toEqual(["GR-ABC234", "GR-ZZZ999"]);
+    expect(loadBookings(store).find((item) => item.id === "GR-ABC234")?.date).toBe("2026-12-22");
     expect(cancelBooking(store, "GR-ABC234").map((item) => item.id)).toEqual(["GR-ZZZ999"]);
     expect(loadBookings(store).map((item) => item.id)).toEqual(["GR-ZZZ999"]);
     expect(cancelBooking(store, "GR-MISSING")).toHaveLength(1);

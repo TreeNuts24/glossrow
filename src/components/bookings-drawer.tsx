@@ -12,12 +12,13 @@ import { useBookings } from "@/lib/use-bookings";
 
 export function BookingsDrawer() {
   const navigate = useNavigate();
-  const { bookings, drawerOpen, setDrawerOpen, cancel } = useBookings();
+  const { bookings, drawerOpen, setDrawerOpen, cancel, beginReschedule } = useBookings();
   const [pendingCancelId, setPendingCancelId] = useState<string | null>(null);
 
   function reschedule(booking: DemoBooking) {
     setDrawerOpen(false);
     setPendingCancelId(null);
+    beginReschedule(booking.id);
     void navigate({
       to: "/book",
       search: {
@@ -25,7 +26,7 @@ export function BookingsDrawer() {
         pkg: booking.packageId,
         cadence: booking.cadenceId,
         addons: booking.addonIds,
-        rs: `${booking.id}-${Date.now()}`,
+        rs: booking.id,
       },
     });
   }

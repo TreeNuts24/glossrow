@@ -3,13 +3,14 @@ import { isCadenceId } from "../data/cadences";
 import { isPackageId } from "../data/packages";
 import type { AddonId, CadenceId, PackageId, VehicleSizeId } from "../data/types";
 import { isVehicleSizeId } from "../data/vehicles";
+import { isBookingReference } from "./ids";
 
 export interface BookSearch {
   vehicle: VehicleSizeId;
   pkg: PackageId;
   cadence: CadenceId;
   addons: AddonId[];
-  /** Changes the booking page key so Reschedule remounts a fresh wizard. */
+  /** Existing demo reference when this visit is a reschedule. */
   rs?: string;
 }
 
@@ -41,7 +42,7 @@ export function parseBookSearch(search: Record<string, unknown>): BookSearch {
     cadence: isCadenceId(search.cadence) ? search.cadence : DEFAULT_BOOK_SEARCH.cadence,
     addons: parseAddonParam(search.addons),
   };
-  if (typeof search.rs === "string" && /^[A-Za-z0-9-]{1,40}$/.test(search.rs)) {
+  if (typeof search.rs === "string" && isBookingReference(search.rs)) {
     parsed.rs = search.rs;
   }
   return parsed;

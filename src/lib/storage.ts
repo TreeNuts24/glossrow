@@ -4,6 +4,7 @@ import { isPackageId } from "../data/packages";
 import { isSlotId } from "../data/slots";
 import type { AddonId, DemoBooking } from "../data/types";
 import { isVehicleSizeId } from "../data/vehicles";
+import { isBookingReference } from "./ids";
 import {
   validateEmailAddress,
   validateNotes,
@@ -20,7 +21,6 @@ export interface KeyValueStore {
   removeItem(key: string): void;
 }
 
-const ID_RE = /^GR-[A-Z2-9]{6}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function isString(value: unknown): value is string {
@@ -30,7 +30,7 @@ function isString(value: unknown): value is string {
 export function isDemoBooking(value: unknown): value is DemoBooking {
   if (!value || typeof value !== "object") return false;
   const row = value as Record<string, unknown>;
-  if (!isString(row.id) || !ID_RE.test(row.id)) return false;
+  if (!isString(row.id) || !isBookingReference(row.id)) return false;
   if (!isString(row.createdAt) || row.createdAt.length < 10 || row.createdAt.length > 40)
     return false;
   if (!isVehicleSizeId(row.vehicleSizeId)) return false;

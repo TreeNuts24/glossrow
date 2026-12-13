@@ -1,4 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
+import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { uniqueAddons } from "@/data/addons";
 import { cadenceById } from "@/data/cadences";
@@ -39,31 +40,58 @@ const STEPS = [
   { id: 4, label: "Contact" },
 ] as const;
 
-export function BookingWizard({ initial }: { initial: BookSearch }) {
+function revealHeldSlot(days: DaySchedule[], dateISO: string, slotId: string): DaySchedule[] {
+  if (!dateISO || !slotId) return days;
+  return days.map((day) => {
+    if (day.dateISO !== dateISO) return day;
+    return {
+      ...day,
+      slots: day.slots.map((slot) =>
+        slot.id === slotId && slot.status === "booked" ? { ...slot, status: "open" } : slot,
+      ),
+    };
+  });
+}
+
+export function BookingWizard({
+  initial,
+  existing,
+}: {
+  initial: BookSearch;
+  existing: DemoBooking | null;
+}) {
+  const navigate = useNavigate();
   const { bookings, save, setDrawerOpen } = useBookings();
-  const [step, setStep] = useState(1);
-  const [vehicle, setVehicle] = useState<VehicleSizeId>(initial.vehicle);
-  const [make, setMake] = useState("");
-  const [model, setModel] = useState("");
-  const [packageId, setPackageId] = useState<PackageId>(initial.pkg);
-  const [cadence, setCadence] = useState<CadenceId>(initial.cadence);
-  const [addons, setAddons] = useState<AddonId[]>(initial.addons);
-  const [zip, setZip] = useState("");
-  const [dateISO, setDateISO] = useState("");
-  const [slotId, setSlotId] = useState("");
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [notes, setNotes] = useState("");
-  const [ack, setAck] = useState(false);
+  const [step, setStep] = useState(existing ? 3 : 1);
+  const [vehicle, setVehicle] = useState<VehicleSizeId>(existing?.vehicleSizeId ?? initial.vehicle);
+  const [make, setMake] = useState(existing?.make ?? "");
+  const [model, setModel] = useState(existing?.model ?? "");
+  const [packageId, setPackageId] = useState<PackageId>(existing?.packageId ?? initial.pkg);
+  const [cadence, setCadence] = useState<CadenceId>(existing?.cadenceId ?? initial.cadence);
+  const [addons, setAddons] = useState<AddonId[]>(
+    existing ? [...existing.addonIds] : initial.addons,
+  );
+  const [zip, setZip] = useState(existing?.zip ?? "");
+  const [dateISO, setDateISO] = useState(existing?.date ?? "");
+  const [slotId, setSlotId] = useState(existing?.slotId ?? "");
+  const [name, setName] = useState(existing?.name ?? "");
+  const [email, setEmail] = useState(existing?.email ?? "");
+  const [notes, setNotes] = useState(existing?.notes ?? "");
+  const [ack, setAck] = useState(existing !== null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [now, setNow] = useState<Date | null>(null);
   const [confirmed, setConfirmed] = useState<DemoBooking | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(existing?.id ?? null);
 
   useEffect(() => {
     setNow(new Date());
   }, []);
 
-  const schedule = useMemo(() => (now ? buildSchedule(now) : []), [now]);
+  const schedule = useMemo(() => {
+    if (!now) return [];
+    const days = buildSchedule(now);
+    return editingId ? revealHeldSlot(days, dateISO, slotId) : days;
+  }, [dateISO, editingId, now, slotId]);
 
   useEffect(() => {
     if (!now || dateISO) return;
@@ -79,11 +107,14 @@ export function BookingWizard({ initial }: { initial: BookSearch }) {
   function currentSchedule(): DaySchedule[] {
     const live = new Date();
     setNow(live);
-    return buildSchedule(live);
+    const days = buildSchedule(live);
+    return editingId ? revealHeldSlot(days, dateISO, slotId) : days;
   }
 
   function closeConfirmation(openBookings = false) {
+    const wasEditing = editingId !== null;
     setConfirmed(null);
+    setEditingId(null);
     setStep(1);
     setMake("");
     setModel("");
@@ -95,6 +126,13 @@ export function BookingWizard({ initial }: { initial: BookSearch }) {
     setAck(false);
     setErrors({});
     if (openBookings) setDrawerOpen(true);
+    if (wasEditing) {
+      void navigate({
+        to: "/book",
+        search: { vehicle, pkg: packageId, cadence, addons },
+        replace: true,
+      });
+    }
   }
 
   function selectDate(nextDate: string) {
@@ -187,9 +225,14 @@ export function BookingWizard({ initial }: { initial: BookSearch }) {
     const day = days.find((item) => item.dateISO === dateISO);
     const slot = day?.slots.find((item) => item.id === slotId);
     if (!slot) return;
+    const prior = editingId ? bookings.find((item) => item.id === editingId) : undefined;
+    if (editingId && !prior) {
+      setErrors({ form: "That demo booking is no longer in this browser." });
+      return;
+    }
     const booking: DemoBooking = {
-      id: createUniqueBookingReference(bookings.map((item) => item.id)),
-      createdAt: new Date().toISOString(),
+      id: prior ? prior.id : createUniqueBookingReference(bookings.map((item) => item.id)),
+      createdAt: prior ? prior.createdAt : new Date().toISOString(),
       vehicleSizeId: vehicle,
       make: make.trim(),
       model: model.trim(),
@@ -428,7 +471,7 @@ export function BookingWizard({ initial }: { initial: BookSearch }) {
             </button>
           ) : (
             <button type="submit" className={buttonClass("primary")}>
-              Confirm demo booking
+              {editingId ? "Save new time" : "Confirm demo booking"}
             </button>
           )}
         </div>
@@ -457,7 +500,7 @@ export function BookingWizard({ initial }: { initial: BookSearch }) {
           <Dialog.Overlay className="fixed inset-0 z-50 bg-scrim" />
           <Dialog.Content className="fixed inset-x-4 top-16 z-50 mx-auto max-h-[85vh] max-w-lg overflow-y-auto rounded-2xl border border-line bg-surface p-6 focus:outline-none sm:top-24 sm:p-8">
             <Dialog.Title className="font-display text-3xl text-ink">
-              Demo booking saved
+              {editingId ? "Demo booking rescheduled" : "Demo booking saved"}
             </Dialog.Title>
             <Dialog.Description className="mt-4 text-sm leading-relaxed text-pretty text-muted">
               {PORTFOLIO_DISCLAIMER}

@@ -38,9 +38,9 @@ export function HomePage() {
         <figure className="overflow-hidden rounded-2xl border border-line bg-surface">
           <img
             src="/media/hero.jpg"
-            alt="A forest-green sedan with beaded paint parked in a residential driveway."
-            width={1792}
-            height={1008}
+            alt="A white sports car parked in a residential driveway."
+            width={1920}
+            height={1080}
             className="aspect-video w-full object-cover"
           />
           <figcaption className="px-5 py-4 text-sm leading-relaxed text-muted">
