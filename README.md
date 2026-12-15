@@ -4,7 +4,7 @@ Studio-grade detailing, parked in your driveway.
 
 **Personal portfolio concept build** for the GitHub repo [TreeNuts24/glossrow](https://github.com/TreeNuts24/glossrow). Every service, price, review, photo, and booking is **fictional sample data**. This is not a real detailing business, and it is not client or agency work.
 
-Live demo: [https://glossrow.grok.me](https://glossrow.grok.me)
+Live demo: [https://glossrow.zighresume.com](https://glossrow.zighresume.com)
 
 ## What you can try
 
