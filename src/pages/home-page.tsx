@@ -10,6 +10,7 @@ import {
 } from "@/components/content-sections";
 import { PricingSection } from "@/components/pricing-section";
 import { buttonClass } from "@/lib/button-styles";
+import { HERO_AVIF, HERO_SIZES, HERO_WEBP } from "@/lib/hero";
 import { DEFAULT_BOOK_SEARCH } from "@/lib/search";
 
 export function HomePage() {
@@ -36,13 +37,20 @@ export function HomePage() {
           </div>
         </div>
         <figure className="overflow-hidden rounded-2xl border border-line bg-surface">
-          <img
-            src="/media/hero.jpg"
-            alt="A white sports car parked in a residential driveway."
-            width={1920}
-            height={1080}
-            className="aspect-video w-full object-cover"
-          />
+          <picture>
+            <source type="image/avif" srcSet={HERO_AVIF} sizes={HERO_SIZES} />
+            <source type="image/webp" srcSet={HERO_WEBP} sizes={HERO_SIZES} />
+            <img
+              src="/media/hero.jpg"
+              alt="A white sports car parked in a residential driveway."
+              width={1920}
+              height={1080}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              className="aspect-video w-full object-cover"
+            />
+          </picture>
           <figcaption className="px-5 py-4 text-sm leading-relaxed text-muted">
             Self-contained unit — sample photograph, not a client car.
           </figcaption>

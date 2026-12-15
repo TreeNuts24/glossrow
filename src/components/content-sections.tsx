@@ -106,7 +106,7 @@ export function GallerySection() {
                 alt={item.alt}
                 width={1600}
                 height={1000}
-                loading={item.id === "driveway" ? "eager" : "lazy"}
+                loading="lazy"
                 className="aspect-video w-full object-cover"
               />
               <p className="px-5 py-4 text-sm leading-relaxed text-muted">{item.caption}</p>

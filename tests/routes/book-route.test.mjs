@@ -8,6 +8,7 @@ import { existsSync } from "node:fs";
 
 const port = 4300 + Math.floor(Math.random() * 500);
 const base = `http://127.0.0.1:${port}`;
+/** @type {import("node:child_process").ChildProcess | undefined} */
 let server;
 
 before(async () => {
