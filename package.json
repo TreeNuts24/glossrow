@@ -18,7 +18,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check src tests README.md playwright.config.ts vitest.config.ts",
-    "check:no-grok": "node scripts/check-no-grok.mjs"
+    "check:no-grok": "node scripts/check-no-grok.mjs",
+    "test:routes": "node --test 'tests/routes/**/*.test.mjs'"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.14.1",
