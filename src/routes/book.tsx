@@ -6,7 +6,9 @@ import { useBookings } from "@/lib/use-bookings";
 export const Route = createFileRoute("/book")({
   validateSearch: (search: Record<string, unknown>): BookSearch => parseBookSearch(search),
   search: {
-    middlewares: [stripSearchParams({ addons: [] })],
+    middlewares: [
+      stripSearchParams({ vehicle: "coupe", pkg: "full", cadence: "biweekly", addons: [] }),
+    ],
   },
   head: () => ({
     links: [{ rel: "canonical", href: "https://glossrow.zighresume.com/book" }],
