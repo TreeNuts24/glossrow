@@ -29,14 +29,6 @@ export function SiteFooter() {
                 zghaykub@gmail.com
               </a>
             </li>
-            <li>
-              <a
-                className="inline-flex min-h-11 items-center text-brand underline-offset-4 hover:underline"
-                href="https://github.com/TreeNuts24/glossrow"
-              >
-                TreeNuts24/glossrow
-              </a>
-            </li>
           </ul>
         </div>
       </div>

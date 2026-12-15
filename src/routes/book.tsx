@@ -9,6 +9,7 @@ export const Route = createFileRoute("/book")({
     middlewares: [stripSearchParams({ addons: [] })],
   },
   head: () => ({
+    links: [{ rel: "canonical", href: "https://glossrow.zighresume.com/book" }],
     meta: [
       { title: "Book a visit · Gloss Row" },
       {
