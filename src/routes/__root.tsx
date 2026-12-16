@@ -18,6 +18,7 @@ export const Route = createRootRoute({
           "Gloss Row is a portfolio concept for studio-grade mobile auto detailing in Nashville. Fictional sample pricing and bookings — not a real business.",
       },
       { name: "theme-color", content: "#145C42" },
+      { name: "color-scheme", content: "light dark" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:title", content: "Gloss Row" },
       { property: "og:type", content: "website" },
