@@ -78,9 +78,9 @@ test("booking studio works at this viewport", async ({ page }, testInfo) => {
     "href",
     "https://zighresume.com",
   );
-  await expect(page.getByRole("link", { name: "zghaykub@gmail.com" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "zighsecdev@gmail.com" })).toHaveAttribute(
     "href",
-    "mailto:zghaykub@gmail.com",
+    "mailto:zighsecdev@gmail.com",
   );
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   await expectNoOverflow(page);
