@@ -24,9 +24,9 @@ export function SiteFooter() {
             <li>
               <a
                 className="inline-flex min-h-11 items-center text-brand underline-offset-4 hover:underline"
-                href="mailto:zghaykub@gmail.com"
+                href="mailto:zighsecdev@gmail.com"
               >
-                zghaykub@gmail.com
+                zighsecdev@gmail.com
               </a>
             </li>
           </ul>

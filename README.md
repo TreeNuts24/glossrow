@@ -44,4 +44,4 @@ npm run build        # production build
 
 Portfolio site: [zighresume.com](https://zighresume.com)
 
-Email: [zghaykub@gmail.com](mailto:zghaykub@gmail.com)
+Email: [zighsecdev@gmail.com](mailto:zighsecdev@gmail.com)
